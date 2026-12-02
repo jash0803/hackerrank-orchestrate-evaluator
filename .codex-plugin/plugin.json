@@ -6,8 +6,8 @@
     "name": "Jash Shah",
     "url": "https://github.com/jash0803"
   },
-  "homepage": "https://github.com/jash0803/hackerrank-orchestrate-evaluation",
-  "repository": "https://github.com/jash0803/hackerrank-orchestrate-evaluation",
+  "homepage": "https://github.com/jash0803/hackerrank-orchestrate-evaluator",
+  "repository": "https://github.com/jash0803/hackerrank-orchestrate-evaluator",
   "license": "MIT",
   "keywords": [
     "hackerrank",
@@ -28,7 +28,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/jash0803/hackerrank-orchestrate-evaluation",
+    "websiteURL": "https://github.com/jash0803/hackerrank-orchestrate-evaluator",
     "defaultPrompt": "Evaluate my HackerRank Orchestrate submission in this folder"
   }
 }

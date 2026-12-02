@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Install the HackerRank Orchestrate evaluator as plain Agent Skills (no plugin system needed).
 #
-#   curl -fsSL https://raw.githubusercontent.com/jash0803/hackerrank-orchestrate-evaluation/main/install/install-skills.sh | bash
-#   bash install/install-skills.sh [--codex] [--claude] [--antigravity] [--dest DIR]   # from a clone
+#   curl -fsSL https://raw.githubusercontent.com/jash0803/hackerrank-orchestrate-evaluator/main/install/install-skills.sh | bash
+#   bash install/install-skills.sh [--codex] [--claude] [--antigravity] [--grok] [--copilot]
+#                                  [--opencode] [--dest DIR]                           # from a clone
 #
-# Default: installs for Codex (~/.agents/skills) and Claude Code (~/.claude/skills), plus
-# Antigravity (~/.gemini/config/skills) when ~/.gemini exists.
+# Default: ~/.agents/skills (read by Codex, Grok Build, GitHub Copilot, OpenCode),
+# ~/.claude/skills (Claude Code), plus ~/.gemini/config/skills (Antigravity) when ~/.gemini exists.
 set -euo pipefail
 
-REPO="${ORCHESTRATE_EVAL_REPO:-jash0803/hackerrank-orchestrate-evaluation}"
+REPO="${ORCHESTRATE_EVAL_REPO:-jash0803/hackerrank-orchestrate-evaluator}"
 REF="${ORCHESTRATE_EVAL_REF:-main}"
 targets=()
 while [[ $# -gt 0 ]]; do
@@ -16,8 +17,11 @@ while [[ $# -gt 0 ]]; do
     --codex) targets+=("$HOME/.agents/skills") ;;
     --claude) targets+=("${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills") ;;
     --antigravity) targets+=("$HOME/.gemini/config/skills") ;;
+    --grok) targets+=("${GROK_HOME:-$HOME/.grok}/skills") ;;
+    --copilot) targets+=("$HOME/.copilot/skills") ;;
+    --opencode) targets+=("${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills") ;;
     --dest) targets+=("$2"); shift ;;
-    -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
   shift

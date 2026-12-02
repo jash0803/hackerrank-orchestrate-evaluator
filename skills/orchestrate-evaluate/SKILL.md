@@ -61,7 +61,7 @@ Tell the user how many rows / batches will be judged (every row is judged).
 ## Step 4 — Run the judges
 Each judge follows its own SKILL.md and writes JSON into `WORK` per `references/result_schemas.md`.
 
-**If you can spawn subagents** (Claude Code `Agent` tool, Codex subagents, Antigravity `invoke_subagent`), start these in parallel, in the background:
+**If you can spawn subagents** (Claude Code `Agent` tool, Codex subagents, Antigravity `invoke_subagent`, Grok Build/Copilot/OpenCode subagents), start these in parallel, in the background:
 1. Code judge → "Read and follow `<parent>/orchestrate-judge-code/SKILL.md`. MONTH=…, CODE_ROOT=…, DATA_ROOT=…, WORK=…."
 2. Transcript judge → same pattern with `orchestrate-judge-transcript`, plus `TRANSCRIPT_PATHS=…`.
 3. CSV judges → split `WORK/csv_batches/manifest.json` batches across up to 4 workers, each told:

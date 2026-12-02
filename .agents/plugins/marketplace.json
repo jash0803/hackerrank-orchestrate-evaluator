@@ -1,5 +1,5 @@
 {
-  "name": "hackerrank-orchestrate-evaluation",
+  "name": "hackerrank-orchestrate-evaluator",
   "interface": {
     "displayName": "HackerRank Orchestrate Evaluation"
   },

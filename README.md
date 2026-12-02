@@ -1,15 +1,21 @@
 # HackerRank Orchestrate Evaluator
 
-<p>
-  <img src="https://cdn.simpleicons.org/claude" alt="" height="18" align="center"> <b>Claude Code</b>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="" height="18" align="center"> <b>Codex</b>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <img src="https://www.google.com/s2/favicons?domain=antigravity.google&sz=64" alt="" height="18" align="center"> <b>Antigravity</b>&nbsp;&nbsp;·&nbsp;&nbsp;
-  any agent that supports Agent Skills
-</p>
+<table>
+  <tr>
+    <td align="center" width="96"><img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude Code" width="28" height="28"><br><sub><b>Claude Code</b></sub></td>
+    <td align="center" width="96"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=64" alt="Codex" width="28" height="28"><br><sub><b>Codex</b></sub></td>
+    <td align="center" width="96"><img src="https://www.google.com/s2/favicons?domain=antigravity.google&amp;sz=64" alt="Antigravity" width="28" height="28"><br><sub><b>Antigravity</b></sub></td>
+    <td align="center" width="96"><img src="https://www.google.com/s2/favicons?domain=grok.com&amp;sz=64" alt="Grok Build" width="28" height="28"><br><sub><b>Grok Build</b></sub></td>
+    <td align="center" width="96"><img src="https://cdn.simpleicons.org/githubcopilot/000000/ffffff" alt="GitHub Copilot" width="28" height="28"><br><sub><b>GitHub Copilot</b></sub></td>
+    <td align="center" width="96"><img src="https://cdn.simpleicons.org/opencode/000000/ffffff" alt="OpenCode" width="28" height="28"><br><sub><b>OpenCode</b></sub></td>
+  </tr>
+</table>
 
-A Claude Code / Codex / Antigravity plugin that **self-evaluates a HackerRank Orchestrate hackathon submission** with the same
+A plugin for Claude Code, Codex, Antigravity, Grok Build, GitHub Copilot and OpenCode that **self-evaluates a HackerRank Orchestrate hackathon submission** with the same
 four-signal rubric the organizers use, for any edition (May, June, August, September, October 2026, and new months
 as they are published).
+
+> **Note:** This is an independent hobby project and is not affiliated with, endorsed by, or connected to HackerRank. I built it for my own use and am sharing it in case others find it helpful — especially for practicing on previous HackerRank Orchestrate editions and seeing how a submission might score.
 
 ```
 Final = 0.10 × Chat Transcript + 0.30 × Interview + 0.30 × Output CSV + 0.30 × Code Zip
@@ -30,37 +36,70 @@ anything.
 
 ### Claude Code
 ```
-/plugin marketplace add jash0803/hackerrank-orchestrate-evaluation
-/plugin install hackerrank-orchestrate@hackerrank-orchestrate-evaluation
+/plugin marketplace add jash0803/hackerrank-orchestrate-evaluator
+/plugin install hackerrank-orchestrate@hackerrank-orchestrate-evaluator
 ```
 
 ### Codex
 ```
-codex plugin marketplace add jash0803/hackerrank-orchestrate-evaluation
-codex plugin add hackerrank-orchestrate@hackerrank-orchestrate-evaluation
+codex plugin marketplace add jash0803/hackerrank-orchestrate-evaluator
+codex plugin add hackerrank-orchestrate@hackerrank-orchestrate-evaluator
 ```
 (or install **HackerRank Orchestrate** from `/plugins` inside `codex`). Start a new session afterwards.
 
 ### Antigravity
 ```
-agy plugin install https://github.com/jash0803/hackerrank-orchestrate-evaluation
+agy plugin install https://github.com/jash0803/hackerrank-orchestrate-evaluator
 ```
-(or `/plugin install https://github.com/jash0803/hackerrank-orchestrate-evaluation` inside the Antigravity CLI/app).
+(or `/plugin install https://github.com/jash0803/hackerrank-orchestrate-evaluator` inside the Antigravity CLI/app).
+
+### Grok Build
+**Terminal (`grok`)** — Grok reads Claude Code marketplaces and plugins, so the same marketplace works:
+```
+grok plugin marketplace add jash0803/hackerrank-orchestrate-evaluator
+grok plugin install hackerrank-orchestrate@hackerrank-orchestrate-evaluator
+```
+(or browse the **Marketplace** tab under `/plugins`).
+
+**Agents Window (desktop app)** — open **Customize → Install → From GitHub Repository** and enter
+`https://github.com/jash0803/hackerrank-orchestrate-evaluator` (the repo ships `.cursor-plugin/marketplace.json`, the manifest format Grok Build uses).
+
+Both surfaces also read `~/.agents/skills`, so the skills installer below works too (`--grok` for `~/.grok/skills`).
+
+### GitHub Copilot (CLI and VS Code)
+```
+copilot plugin install jash0803/hackerrank-orchestrate-evaluator
+```
+or via the marketplace: `copilot plugin marketplace add jash0803/hackerrank-orchestrate-evaluator` then
+`copilot plugin install hackerrank-orchestrate@hackerrank-orchestrate-evaluator`.
+In VS Code: Command Palette → **Chat: Install Plugin from Source** → `https://github.com/jash0803/hackerrank-orchestrate-evaluator`
+(VS Code also picks up plugins installed by Copilot CLI).
+
+### OpenCode
+OpenCode plugins are JS/TS code modules and cannot carry skills, so install the skills directly:
+```
+curl -fsSL https://raw.githubusercontent.com/jash0803/hackerrank-orchestrate-evaluator/main/install/install-skills.sh | bash -s -- --opencode
+```
+(OpenCode also reads `~/.agents/skills` and `~/.claude/skills`, so the default install works too.)
 
 ### Any agent that supports Agent Skills (fallback)
 ```
-curl -fsSL https://raw.githubusercontent.com/jash0803/hackerrank-orchestrate-evaluation/main/install/install-skills.sh | bash
+curl -fsSL https://raw.githubusercontent.com/jash0803/hackerrank-orchestrate-evaluator/main/install/install-skills.sh | bash
 ```
-Copies the skills into `~/.agents/skills` (Codex), `~/.claude/skills` (Claude Code) and, if present,
-`~/.gemini/config/skills` (Antigravity). Use `--codex`, `--claude` or `--antigravity` to pick.
+By default copies the skills into `~/.agents/skills` (read by Codex, Grok Build, GitHub Copilot and OpenCode),
+`~/.claude/skills` (Claude Code) and, if present, `~/.gemini/config/skills` (Antigravity).
+Pick targets with `--codex`, `--claude`, `--antigravity`, `--grok`, `--copilot`, `--opencode` or `--dest DIR`.
 
 ## Use
 
 Open your agent **in your Orchestrate project folder** and run:
 
-| Claude Code | Codex | Antigravity |
-|---|---|---|
-| `/hackerrank-orchestrate:orchestrate-evaluate` | `$orchestrate-evaluate` or "evaluate my HackerRank Orchestrate submission" | `/orchestrate-evaluate` |
+| Agent | Command |
+|---|---|
+| Claude Code | `/hackerrank-orchestrate:orchestrate-evaluate` |
+| Codex | `$orchestrate-evaluate` |
+| Antigravity, Grok Build, GitHub Copilot | `/orchestrate-evaluate` |
+| OpenCode | `@orchestrate-evaluate`, or ask: "evaluate my HackerRank Orchestrate submission" |
 
 The evaluator will:
 1. **Detect** the month (git remote, AGENTS.md, problem statement, output header), your code (or `code.zip`), `output.csv`
@@ -101,12 +140,14 @@ Unregistered months still work in **generic mode**: the repo URL is derived from
 is read from the fetched `output.csv` template.
 
 ## Layout
-The repository root **is** the plugin (one source of truth, three manifests):
+The repository root **is** the plugin (one `skills/` folder, one manifest per tool):
 ```
 .claude-plugin/plugin.json + marketplace.json   Claude Code plugin + marketplace
 .codex-plugin/plugin.json                       Codex plugin manifest
 .agents/plugins/marketplace.json                Codex marketplace
 .antigravity-plugin/plugin.json                 Antigravity plugin manifest
+.cursor-plugin/plugin.json + marketplace.json   Grok Build (Agents Window) plugin + marketplace
+                                                (Grok CLI and GitHub Copilot read the .claude-plugin manifests)
 skills/
   orchestrate-evaluate/                         entry point + shared scripts and rubrics
     scripts/    detect · fetch_month · validate_csv · pack_rows · extract_transcript · score   (Python 3 stdlib only)
@@ -123,4 +164,5 @@ agy plugin validate . --strict
 claude --plugin-dir .                         # try it locally inside an Orchestrate project
 ```
 
-Not affiliated with HackerRank. Rubric descriptions are taken from HackerRank's published Orchestrate evaluation write-up.
+## Disclaimer
+This is a personal hobby project, not an official HackerRank tool, and it is not affiliated with or endorsed by HackerRank. Scores are unofficial estimates. The rubric descriptions are based on HackerRank's published Orchestrate evaluation write-up.
