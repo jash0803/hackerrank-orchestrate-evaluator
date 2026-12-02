@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+.orchestrate-eval/
+orchestrate_eval_report.md
+orchestrate_eval_scores.json
+
+# local-only development tests (not shipped to users)
+tests/

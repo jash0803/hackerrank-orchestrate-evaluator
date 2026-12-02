@@ -1,0 +1,20 @@
+{
+  "name": "hackerrank-orchestrate",
+  "version": "0.1.0",
+  "description": "Self-evaluate HackerRank Orchestrate hackathon submissions (any month) with the official four-signal rubric: Code Zip, Output CSV (LLM-as-judge), Chat Transcript and an interactive AI-judge interview.",
+  "author": {
+    "name": "Jash Shah",
+    "url": "https://github.com/jash0803"
+  },
+  "homepage": "https://github.com/jash0803/hackerrank-orchestrate-evaluation",
+  "repository": "https://github.com/jash0803/hackerrank-orchestrate-evaluation",
+  "license": "MIT",
+  "keywords": [
+    "hackerrank",
+    "orchestrate",
+    "hackathon",
+    "evaluation",
+    "llm-as-judge",
+    "rubric"
+  ]
+}

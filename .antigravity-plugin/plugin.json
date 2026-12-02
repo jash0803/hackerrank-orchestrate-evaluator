@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "hackerrank-orchestrate",
+  "displayName": "HackerRank Orchestrate",
+  "version": "0.1.0",
+  "description": "Self-evaluate HackerRank Orchestrate hackathon submissions (any month) with the official four-signal rubric: Code Zip, Output CSV (LLM-as-judge), Chat Transcript and an interactive AI-judge interview.",
+  "suggestedPrompts": [
+    "Evaluate my HackerRank Orchestrate submission in this folder",
+    "Run a mock HackerRank Orchestrate judge interview on my project",
+    "Grade my output.csv for the Orchestrate challenge"
+  ],
+  "author": {
+    "name": "Jash Shah",
+    "url": "https://github.com/jash0803"
+  },
+  "homepage": "https://github.com/jash0803/hackerrank-orchestrate-evaluation",
+  "repository": "https://github.com/jash0803/hackerrank-orchestrate-evaluation",
+  "license": "MIT",
+  "keywords": [
+    "hackerrank",
+    "orchestrate",
+    "hackathon",
+    "evaluation",
+    "llm-as-judge",
+    "rubric"
+  ]
+}

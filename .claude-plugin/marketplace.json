@@ -1,0 +1,20 @@
+{
+  "name": "hackerrank-orchestrate-evaluation",
+  "owner": {
+    "name": "Jash Shah",
+    "url": "https://github.com/jash0803"
+  },
+  "metadata": {
+    "description": "Self-evaluation tools for HackerRank Orchestrate hackathon submissions",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "hackerrank-orchestrate",
+      "source": "./",
+      "description": "Self-evaluate HackerRank Orchestrate hackathon submissions (any month) with the official four-signal rubric: Code Zip, Output CSV (LLM-as-judge), Chat Transcript and an interactive AI-judge interview.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}
