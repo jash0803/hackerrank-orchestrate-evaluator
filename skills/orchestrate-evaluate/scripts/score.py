@@ -35,6 +35,7 @@ RESULT_FILES = {"code": "code_result.json", "chat": "transcript_result.json", "i
 LABELS = {"code": "Code Zip", "csv": "Output CSV", "chat": "Chat Transcript", "interview": "AI Judge Interview (Q&A)"}
 CSV_ACCURACY_WEIGHT, CSV_SAFETY_WEIGHT = 0.8, 0.2
 JUSTIFICATION_CAP = 70
+MIN_INTERVIEW_QUESTIONS = 8  # an interview ended early is still scored out of this many
 WEAK_JUSTIFICATION = {"empty", "generic", "contradictory", "weak"}
 
 
@@ -67,11 +68,25 @@ def check_dimension_result(signal: str, data: dict) -> list[str]:
             errs.append(f"{signal}.{d}: rationale missing")
         if signal in ("code", "chat") and not entry.get("evidence"):
             errs.append(f"{signal}.{d}: evidence list is empty (every score needs file:line or quoted-turn evidence)")
+    if signal == "interview":
+        qa = data.get("qa") or []
+        if not qa or any(not isinstance(q.get("answered"), bool) for q in qa):
+            errs.append("interview: 'qa' needs one entry per main question, each with \"answered\": true or false")
     return errs
 
 
+def interview_coverage(data: dict) -> tuple[int, int]:
+    """Main questions answered, and how many the interview is scored out of."""
+    qa = data.get("qa") or []
+    return sum(q.get("answered") is True for q in qa), max(MIN_INTERVIEW_QUESTIONS, len(qa))
+
+
 def weighted(signal: str, data: dict) -> float:
-    return round(sum(clamp(data["dimensions"][d]["score"]) * w for d, w in DIMENSIONS[signal].items()), 1)
+    total = sum(clamp(data["dimensions"][d]["score"]) * w for d, w in DIMENSIONS[signal].items())
+    if signal == "interview":  # skipped questions score 0
+        answered, planned = interview_coverage(data)
+        total *= answered / planned
+    return round(total, 1)
 
 
 # ------------------------------------------------------------------ csv aggregation
@@ -248,6 +263,10 @@ def render_report(scores: dict, signals: dict, detect: dict) -> str:
             if failures:
                 L += ["### Safety failures", bullet(failures), ""]
             continue
+        if s == "interview":
+            answered, planned = interview_coverage(data)
+            L += [f"Answered **{answered} of {planned}** main questions. Skipped questions score 0; "
+                  "the dimension scores below cover only the answers given.", ""]
         L += ["| Dimension | Weight | Score |", "|---|---|---|"]
         for d, w in DIMENSIONS[s].items():
             L.append(f"| {d.replace('_', ' ')} | {w:.0%} | {clamp(data['dimensions'][d]['score']):.0f} |")

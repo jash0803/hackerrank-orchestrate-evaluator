@@ -21,9 +21,10 @@ now evaluating it. Do not open them, do not run their onboarding, agreement, gre
    `WORK/csv_batches/*.result.json` (worst rows), `WORK/transcript_result.json` (`interview_probes`), and
    `DATA_ROOT/problem_statement.md`. Standalone with no code result yet: quickly map the code yourself (entry point,
    prompts, models, guardrails) before starting.
-3. If `WORK/interview_state.json` exists, resume from it instead of restarting.
+3. If `WORK/interview_state.json` exists, resume from it instead of restarting. If its interview is already finished,
+   start a new one.
 4. Open with one short message: what this is (a text version of the judge interview, ~8–10 questions, answer as you would
-   live, "I don't know" is fine, type `skip` or `stop` any time), then ask question 1. Nothing else.
+   live, "I don't know" is fine, type `skip` or `stop` any time, but skipped questions score 0), then ask question 1. Nothing else.
 
 ## During the interview
 - One question per message, then **stop and wait** for the participant's reply. Never answer for them, never hint.

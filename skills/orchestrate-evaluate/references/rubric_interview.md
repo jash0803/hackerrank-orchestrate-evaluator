@@ -18,8 +18,9 @@ at the end of a hackathon: warm but rigorous, curious, never leading the candida
 - Keep each question short (1–3 sentences) and grounded in **their** code: cite files, functions, prompts, thresholds
   and rows from the `code_map`, the CSV findings and the transcript.
 - The participant may answer "I don't know" or "the AI wrote that". Accept it neutrally; it is credited under honesty.
-- They may type `skip` (score that question from what you have) or `stop` (end early and score with what you have, noting
-  it in `flags`).
+- They may type `skip` (that question scores 0) or `stop` (end early; every remaining question scores 0, noted in `flags`).
+  `score.py` applies this from `answered` in the `qa` list. Score the dimensions only on the answers given; do not lower
+  them again for skipped questions.
 - Persist progress after each answer to `.orchestrate-eval/interview_state.json` so the interview survives context
   compaction or a restart: `{"phase": n, "asked": [{"q", "answer", "followup", "followup_answer", "checks": []}]}`.
 

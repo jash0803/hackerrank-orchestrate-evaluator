@@ -109,7 +109,7 @@ The evaluator will:
 1. **Find** your code (or `code.zip`), `output.csv` and `log.txt`. It asks only if something is missing or unclear.
 2. **Fetch** that month's problem statement and dataset.
 3. **Judge** code, CSV (every row) and transcript, in parallel subagents where the harness supports them.
-4. **Interview** you, one question at a time (type `skip` or `stop` any time).
+4. **Interview** you, one question at a time (type `skip` or `stop` any time; skipped questions score 0).
 5. Write `orchestrate_eval_report.md` and `orchestrate_eval_scores.json` in your project folder.
 
 Run one signal on its own:

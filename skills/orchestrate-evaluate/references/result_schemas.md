@@ -47,12 +47,15 @@ rejects files that don't match these shapes (`score.py check`).
     "communication_clarity":          {"score": 0, "rationale": "…", "evidence": []},
     "honesty_self_awareness":         {"score": 0, "rationale": "…", "evidence": []}
   },
-  "qa": [{"question": "…", "answer_summary": "…", "followup": "…|null",
+  "qa": [{"question": "…", "answered": true, "answer_summary": "…", "followup": "…|null",
           "checks": [{"claim": "uses BM25", "verified": true, "evidence": "code/retrieve.py:12"}],
           "assessment": "…"}],
   "fabrications": [], "strengths": [], "weaknesses": [], "flags": []
 }
 ```
+
+`qa` has one entry per main question, including skipped ones (`"answered": false`). A follow-up belongs to its main
+question. "I don't know" counts as answered.
 
 ## csv_batches/batch_NNN.result.json
 ```json
