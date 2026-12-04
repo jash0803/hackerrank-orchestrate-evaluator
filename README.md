@@ -25,7 +25,7 @@ Final = 0.10 × Chat Transcript + 0.30 × Interview + 0.30 × Output CSV + 0.30 
 |---|---|
 | **Code Zip** (30%) | Judge reads your full code + README against the month's problem statement. Agent architecture 30 · Prompt & tool craft 30 · Robustness 25 · Engineering rigor 15. Only behavior observable in source counts; README claims without code are flagged. |
 | **Output CSV** (30%) | No golden dataset needed: deterministic contract checks (columns, row coverage, allowed values, month rules such as payment-plan math or `steps_json` ordering), then an **LLM-as-judge re-derives every row** from the problem statement + dataset context and scores it 0–100, plus one submission-level safety score. Generic/empty/contradictory justifications are capped at 70. |
-| **Chat Transcript** (10%) | Your `log.txt`, Claude Code sessions, Codex rollouts or `agent-trace.zip` — scored on how *you* directed the AI: architecture ownership 35 · technical specificity 25 · iteration & verification 25 · safety awareness 15. |
+| **Chat Transcript** (10%) | Your contest `log.txt` — scored on how *you* directed the AI: architecture ownership 35 · technical specificity 25 · iteration & verification 25 · safety awareness 15. |
 | **AI Judge Interview** (30%) | Replaces the 30-min voice interview with an **interactive Q&A in your terminal**: 8–10 questions, one at a time, grounded in your actual code and worst CSV rows; your claims are checked against the code. Technical depth 40 · Judgment 25 · Communication 20 · Honesty 15. |
 
 Each month's problem statement, dataset and sample labels are **fetched at runtime** from the public
@@ -92,18 +92,21 @@ Pick targets with `--codex`, `--claude`, `--antigravity`, `--grok`, `--copilot`,
 
 ## Use
 
-Open your agent **in your Orchestrate project folder** and run:
+When your solution is finished, open a **new session** in your Orchestrate project folder and run the command with the
+month, as your **first message**:
 
 | Agent | Command |
 |---|---|
-| Claude Code | `/hackerrank-orchestrate:orchestrate-evaluate` |
-| Codex | `$orchestrate-evaluate` |
-| Antigravity, Grok Build, GitHub Copilot | `/orchestrate-evaluate` |
-| OpenCode | `@orchestrate-evaluate`, or ask: "evaluate my HackerRank Orchestrate submission" |
+| Claude Code | `/hackerrank-orchestrate:orchestrate-evaluate may` |
+| Codex | `$orchestrate-evaluate may` |
+| Antigravity, Grok Build, GitHub Copilot | `/orchestrate-evaluate may` |
+| OpenCode | `@orchestrate-evaluate may`, or ask: "evaluate my HackerRank Orchestrate May submission" |
+
+The evaluator ignores the `AGENTS.md` in your project, so there is no onboarding and no logging. Anything you type before
+the command can still start them.
 
 The evaluator will:
-1. **Detect** the month (git remote, AGENTS.md, problem statement, output header), your code (or `code.zip`), `output.csv`
-   and transcript, then ask you to confirm or fill gaps.
+1. **Find** your code (or `code.zip`), `output.csv` and `log.txt`. It asks only if something is missing or unclear.
 2. **Fetch** that month's problem statement and dataset.
 3. **Judge** code, CSV (every row) and transcript, in parallel subagents where the harness supports them.
 4. **Interview** you, one question at a time (type `skip` or `stop` any time).
@@ -118,7 +121,7 @@ Run one signal on its own:
 | `orchestrate-judge-transcript` | Chat Transcript score |
 | `orchestrate-interview` | Mock AI-judge interview |
 
-Arguments are passed through, e.g. `/hackerrank-orchestrate:orchestrate-evaluate month=october skip interview`.
+Arguments are passed through, e.g. `/hackerrank-orchestrate:orchestrate-evaluate october skip interview`.
 
 > Keep `.orchestrate-eval/`, `orchestrate_eval_report.md` and `orchestrate_eval_scores.json` **out of your submitted code.zip**.
 

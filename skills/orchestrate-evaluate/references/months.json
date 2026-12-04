@@ -120,7 +120,7 @@
       "required_nonempty": ["deletion_status", "steps_json"],
       "rules": ["october_steps", "october_sorted"],
       "required_deliverables": ["evaluation/evaluation_report.md", "evaluation/usage_report.md"],
-      "transcript_paths": ["{root}/log.txt", "{root}/agent-trace.zip", "{root}/agent-trace"],
+      "transcript_paths": ["{root}/log.txt"],
       "sparse_paths": ["/*.md", "/dataset/*.csv", "/dataset/evidence/"],
       "media_paths": []
     }

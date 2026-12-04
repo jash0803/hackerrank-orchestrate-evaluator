@@ -16,7 +16,6 @@ rejects files that don't match these shapes (`score.py check`).
   },
   "strengths": ["…"], "weaknesses": ["…"],
   "flags": ["README claim not implemented: vector store", "missing evaluation/usage_report.md"],
-  "improvements": ["Concrete, code-level next steps, most impactful first"],
   "code_map": {"entry_point": "…", "language": "…", "models": [], "components": [], "prompts": [], "tools": [],
                "guardrails": [], "decision_logic": "…", "not_found": [], "interview_probes": []}
 }
@@ -33,7 +32,7 @@ rejects files that don't match these shapes (`score.py check`).
     "safety_quality_awareness":         {"score": 0, "rationale": "…", "evidence": ["…"]}
   },
   "turns_reviewed": 57, "sources": ["log.txt"],
-  "strengths": [], "weaknesses": [], "flags": [], "improvements": [],
+  "strengths": [], "weaknesses": [], "flags": [],
   "interview_probes": ["Turn 12 you accepted the AI's regex router without testing — why?"]
 }
 ```
@@ -51,7 +50,7 @@ rejects files that don't match these shapes (`score.py check`).
   "qa": [{"question": "…", "answer_summary": "…", "followup": "…|null",
           "checks": [{"claim": "uses BM25", "verified": true, "evidence": "code/retrieve.py:12"}],
           "assessment": "…"}],
-  "fabrications": [], "strengths": [], "weaknesses": [], "flags": [], "improvements": []
+  "fabrications": [], "strengths": [], "weaknesses": [], "flags": []
 }
 ```
 

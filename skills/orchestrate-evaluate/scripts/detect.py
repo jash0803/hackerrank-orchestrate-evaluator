@@ -10,7 +10,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import subprocess
@@ -77,15 +76,6 @@ def month_votes(root: Path, registry: dict) -> dict[str, list[str]]:
     m = re.search(r"hackerrank[-_]orchestrate[-_]([a-z]+)", root.name, re.I)
     if m:
         vote(m.group(1), f"folder name {root.name}")
-    agents = root / "AGENTS.md"
-    if agents.exists():
-        head = agents.read_text(encoding="utf-8", errors="ignore")[:3000]
-        m = re.search(r"Orchestrate\s*\((\w+)\s+20\d\d\)", head)
-        if m:
-            vote(m.group(1), f"AGENTS.md title says {m.group(1)}")
-        m = re.search(r"hackerrank_orchestrate_([a-z]+)\d*", head)
-        if m:
-            vote(m.group(1), "AGENTS.md log path")
     ps = root / "problem_statement.md"
     if ps.exists():
         head = ps.read_text(encoding="utf-8", errors="ignore")[:400].lower()
@@ -133,59 +123,13 @@ def find_outputs(root: Path, cfg: dict | None) -> list[dict]:
     return found
 
 
-def claude_project_dirs(root: Path) -> list[Path]:
-    base = Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude")) / "projects"
-    if not base.exists():
-        return []
-    enc = re.sub(r"[^A-Za-z0-9]", "-", str(root))
-    return [d for d in base.iterdir() if d.is_dir() and (d.name == enc or d.name.startswith(enc + "-"))]
-
-
-def codex_sessions(root: Path, limit: int = 3000) -> list[str]:
-    base = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "sessions"
-    if not base.exists():
-        return []
-    hits, root_s = [], str(root)
-    for i, f in enumerate(sorted(base.rglob("rollout-*.jsonl"), reverse=True)):
-        if i >= limit:
-            break
-        try:
-            with f.open(encoding="utf-8", errors="ignore") as fh:
-                for _ in range(5):
-                    line = fh.readline()
-                    if not line:
-                        break
-                    if '"cwd"' in line:
-                        cwd = json.loads(line).get("payload", {}).get("cwd", "")
-                        if cwd == root_s or cwd.startswith(root_s + os.sep):
-                            hits.append(str(f))
-                        break
-        except (OSError, json.JSONDecodeError):
-            continue
-    return hits
-
-
-def find_transcripts(root: Path, cfg: dict | None) -> list[dict]:
-    out, seen = [], set()
-
-    def add(kind: str, path: Path, **extra) -> None:
-        if str(path) in seen or not path.exists():
-            return
-        seen.add(str(path))
-        out.append({"kind": kind, "path": str(path), **extra})
-
-    for p in (cfg or {}).get("transcript_paths", []) + ["{root}/log.txt", "{root}/agent-trace.zip", "{root}/agent-trace", "{root}/chat_transcript.txt"]:
+def find_transcript(root: Path, cfg: dict | None) -> list[dict]:
+    """The contest log.txt, at the location the month's instructions give."""
+    for p in (cfg or {}).get("transcript_paths", ["{root}/log.txt"]):
         path = expand_path(p, root)
-        kind = "agent_trace" if "agent-trace" in p else "agents_md_log"
-        add(kind, path)
-    for d in claude_project_dirs(root):
-        files = sorted(d.glob("*.jsonl"))
-        if files:
-            add("claude_code_sessions", d, session_files=len(files))
-    codex = codex_sessions(root)
-    if codex:
-        out.append({"kind": "codex_sessions", "path": str(Path(codex[0]).parent), "files": codex})
-    return out
+        if path.exists():
+            return [{"kind": "log_txt", "path": str(path)}]
+    return []
 
 
 def main() -> int:
@@ -194,7 +138,7 @@ def main() -> int:
     ap.add_argument("--month")
     ap.add_argument("--code-zip")
     ap.add_argument("--output")
-    ap.add_argument("--transcript", nargs="*")
+    ap.add_argument("--transcript", help="path to log.txt")
     args = ap.parse_args()
 
     root = Path(args.root).expanduser().resolve()
@@ -215,8 +159,8 @@ def main() -> int:
     cfg = month_config(month, registry) if month else None
 
     outputs = [{"path": str(Path(args.output).expanduser().resolve()), "explicit": True}] if args.output else find_outputs(root, cfg)
-    transcripts = ([{"kind": "explicit", "path": str(Path(t).expanduser().resolve())} for t in args.transcript]
-                   if args.transcript else find_transcripts(root, cfg))
+    transcripts = ([{"kind": "explicit", "path": str(Path(args.transcript).expanduser().resolve())}]
+                   if args.transcript else find_transcript(root, cfg))
 
     all_files = list(walk(code_root))
     sources = [p for p in all_files if p.suffix.lower() in SOURCE_EXT and p.suffix.lower() not in {".md", ".txt", ".json"}]

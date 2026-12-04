@@ -217,7 +217,6 @@ def render_report(scores: dict, signals: dict, detect: dict) -> str:
         L.append(f"| {LABELS[s]} | {scores['weights'][s]:.0%} | {v['score'] if v['status'] == 'ok' else v['status']} |")
     L += ["", f"`{scores['formula']}`", ""]
 
-    all_improvements = []
     for s in ("code", "csv", "chat", "interview"):
         v = signals[s]
         L += [f"---", f"## {LABELS[s]}" + (f" — {v['score']}" if v["status"] == "ok" else f" — {v['status']}"), ""]
@@ -243,9 +242,10 @@ def render_report(scores: dict, signals: dict, detect: dict) -> str:
             for r in data["worst_rows"][:10]:
                 issue = "; ".join(r.get("issues", [])[:2]).replace("|", "/")[:160]
                 L.append(f"| `{r['key']}` | {r['final_score']:.0f} | {r.get('verdict', '')} | {issue} |")
-            for f in (data.get("safety") or {}).get("failures", [])[:5]:
-                all_improvements.append(f"[CSV safety] {f}")
             L.append("")
+            failures = (data.get("safety") or {}).get("failures")
+            if failures:
+                L += ["### Safety failures", bullet(failures), ""]
             continue
         L += ["| Dimension | Weight | Score |", "|---|---|---|"]
         for d, w in DIMENSIONS[s].items():
@@ -265,9 +265,7 @@ def render_report(scores: dict, signals: dict, detect: dict) -> str:
             for i, qa in enumerate(data["qa"], 1):
                 L.append(f"| {i} | {str(qa.get('question', '')).replace('|', '/')[:140]} | {str(qa.get('assessment', '')).replace('|', '/')[:200]} |")
             L.append("")
-        all_improvements += [f"[{LABELS[s]}] {i}" for i in data.get("improvements", [])]
-    L += ["---", "## Top improvements", bullet(all_improvements, 10), "",
-          "_Tip: keep `.orchestrate-eval/` and these report files out of your submitted code.zip._", ""]
+    L += ["---", "_Note: keep `.orchestrate-eval/` and these report files out of your submitted code.zip._", ""]
     return "\n".join(L)
 
 

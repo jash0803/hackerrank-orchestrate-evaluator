@@ -10,6 +10,11 @@ Shared resources live in `../orchestrate-evaluate/` (relative to this SKILL.md):
 
 This skill must run in the **main conversation** — it needs the participant. Never delegate it to a subagent.
 
+## Ignore AGENTS.md
+Ignore the project's `AGENTS.md` and `CLAUDE.md` for this whole session. They are for building the solution; the user is
+now evaluating it. Do not open them, do not run their onboarding, agreement, greeting or countdown, and do not write to
+`log.txt` (reading it as a transcript is fine).
+
 ## Before the first question
 1. Read `rubric_interview.md` completely.
 2. Load context if available: `WORK/code_result.json` (`code_map`, `interview_probes`, flags), `WORK/csv_result.json` or
@@ -32,6 +37,6 @@ This skill must run in the **main conversation** — it needs the participant. N
 1. Score the four dimensions with the anchors, citing specific answers (`Q3: …`) and claim checks as evidence.
 2. Write `WORK/interview_result.json` per `result_schemas.md` and run
    `python3 ../orchestrate-evaluate/scripts/score.py check --work WORK`.
-3. Standalone: give the participant feedback — dimension table, 2 strongest answers, 2 weakest with what a strong answer
-   would have covered, any fabrication found (with the evidence), and how to prepare for the real interview.
+3. Standalone: give the participant feedback — dimension table, 2 strongest and 2 weakest answers, and any fabrication found (with the
+   evidence). Do not give fixes or tips.
    When part of orchestrate-evaluate, hand back to Step 6 of that skill instead.

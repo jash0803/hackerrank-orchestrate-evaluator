@@ -87,7 +87,6 @@ def summarize(root: Path) -> dict:
         "root": str(root),
         "problem_statement": str(root / "problem_statement.md") if (root / "problem_statement.md").exists() else None,
         "readme": str(root / "README.md") if (root / "README.md").exists() else None,
-        "agents_md": str(root / "AGENTS.md") if (root / "AGENTS.md").exists() else None,
         "other_docs": sorted(str(p) for p in root.glob("*.md") if p.name not in {"problem_statement.md", "README.md", "AGENTS.md", "CLAUDE.md"}),
         "csv_files": sorted(str(p.relative_to(root)) for p in files if p.suffix == ".csv"),
         "file_count": len(files),

@@ -68,7 +68,7 @@ def month_config(month: str, registry: dict[str, Any] | None = None) -> dict[str
         "required_nonempty": [],
         "rules": [],
         "required_deliverables": [],
-        "transcript_paths": [f"~/hackerrank_orchestrate_{month}26/log.txt", "~/hackerrank_orchestrate/log.txt", "{root}/log.txt"],
+        "transcript_paths": ["{root}/log.txt", f"~/hackerrank_orchestrate_{month}26/log.txt"],
         "sparse_paths": ["/*.md", "/dataset/*.csv", "/*/*.csv"],
         "media_paths": ["/dataset/media/", "/dataset/images/"],
     }
