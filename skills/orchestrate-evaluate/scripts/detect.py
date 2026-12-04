@@ -2,7 +2,7 @@
 """Auto-detect a participant's submission: month, code, output.csv and chat transcript.
 
 Run from (or point --root at) the participant's project folder. Prints JSON and writes
-<root>/.orchestrate-eval/detect.json. Nothing outside .orchestrate-eval/ is modified.
+<root>/.orchestrate-eval/detect.json. Outside .orchestrate-eval/, only .gitignore may change (to list these files).
 
 Usage:
   detect.py [--root DIR] [--month august] [--code-zip code.zip] [--output out.csv] [--transcript log.txt]
@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import (ALL_MONTHS, emit, expand_path, load_registry, month_config,  # noqa: E402
+from _common import (ALL_MONTHS, emit, expand_path, ignore_eval_files, load_registry, month_config,  # noqa: E402
                      normalize_month, read_csv, write_json)
 
 SOURCE_EXT = {".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".go", ".rs", ".java", ".kt", ".rb",
@@ -197,6 +197,7 @@ def main() -> int:
         "missing": missing,
     }
     write_json(work / "detect.json", result)
+    ignore_eval_files(root)
     emit(result)
     return 0
 

@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import emit, load_registry, write_json  # noqa: E402
+from _common import emit, ignore_eval_files, load_registry, write_json  # noqa: E402
 
 PLUGIN_VERSION = "0.1.0"
 RUBRIC_VERSION = "2026.1"
@@ -192,6 +192,7 @@ def final(work: Path, root: Path) -> dict:
         "tie_break_vector": [done.get(s) for s in reg["tie_break_order"]],
         "problems": problems,
     }
+    ignore_eval_files(root)
     write_json(root / "orchestrate_eval_scores.json", scores)
     (root / "orchestrate_eval_report.md").write_text(render_report(scores, signals, detect), encoding="utf-8")
     return scores

@@ -5,6 +5,7 @@ import csv
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -28,6 +29,9 @@ ALL_MONTHS = ["january", "february", "march", "april", "may", "june", "july",
 def load_registry() -> dict[str, Any]:
     with REGISTRY_PATH.open(encoding="utf-8") as fh:
         return json.load(fh)
+
+
+EVAL_FILES = (".orchestrate-eval/", "orchestrate_eval_report.md", "orchestrate_eval_scores.json")
 
 
 def normalize_month(value: str) -> str:
@@ -72,6 +76,22 @@ def month_config(month: str, registry: dict[str, Any] | None = None) -> dict[str
         "sparse_paths": ["/*.md", "/dataset/*.csv", "/*/*.csv"],
         "media_paths": ["/dataset/media/", "/dataset/images/"],
     }
+
+
+def ignore_eval_files(root: Path) -> None:
+    """Add the evaluator's own files to the project's .gitignore (git repos only)."""
+    try:
+        if subprocess.run(["git", "-C", str(root), "rev-parse", "--is-inside-work-tree"], capture_output=True, timeout=10).returncode:
+            return
+        path = root / ".gitignore"
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        missing = [e for e in EVAL_FILES if e not in text.splitlines()]
+        if missing:
+            gap = "" if not text else "\n" if text.endswith("\n") else "\n\n"
+            with path.open("a", encoding="utf-8") as fh:
+                fh.write(gap + "# HackerRank Orchestrate evaluator\n" + "\n".join(missing) + "\n")
+    except (OSError, UnicodeDecodeError, subprocess.SubprocessError):
+        pass
 
 
 def cache_root() -> Path:
